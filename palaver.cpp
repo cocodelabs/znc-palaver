@@ -55,7 +55,7 @@ CString re_escape(const CString& sString) {
 	CString sEscaped;
 
 	for (const char& character : sString) {
-		if (isalpha(character) || isdigit(character)) {
+		if (isalpha((unsigned char)character) || isdigit((unsigned char)character)) {
 			sEscaped += character;
 		} else if (character == '\x00') {
 			sEscaped += "\\000";
